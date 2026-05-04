@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Quiz App</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    
+    <div class="container main-card glass-panel" id="app-container">
+        <!-- Topic Selection Screen -->
+        <div id="selection-screen" class="screen active">
+            <h1>Welcome to the Quiz!</h1>
+            <p class="subtitle">Choose a field that you like.</p>
+            <div class="topic-buttons">
+                <button class="btn btn-topic" onclick="selectTopic('graphic')">
+                    <span class="icon">🎨</span> Graphic Designing
+                </button>
+                <button class="btn btn-topic" onclick="selectTopic('web')">
+                    <span class="icon">💻</span> Web Development
+                </button>
+                <button class="btn btn-topic" onclick="selectTopic('marketing')">
+                    <span class="icon">📈</span> Digital Marketing
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen hidden">
+            <div class="quiz-header">
+                <span class="topic-badge" id="current-topic-badge">Topic</span>
+                <span class="progress-text" id="progress-text">1 / 5</span>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <h2 class="question-text" id="question-text">Question goes here?</h2>
+
+            <div class="options-container" id="options-container">
+                <!-- Options will be injected here -->
+            </div>
+            
+            <div class="action-row hidden" id="next-btn-container">
+                <button class="btn btn-primary" onclick="nextQuestion()">Next Question &rarr;</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen hidden">
+            <div class="result-header">
+                <h3>Quiz Completed!</h3>
+                <span class="topic-badge lg-badge" id="result-topic-badge">Topic</span>
+            </div>
+
+            <div class="score-container">
+                <div class="score-circle">
+                    <span id="final-score">0</span>
+                    <span class="score-divider">/</span>
+                    <span class="total-score">5</span>
+                </div>
+            </div>
+
+            <h2 id="feedback-heading">Feedback</h2>
+            <p class="feedback-message" id="feedback-message">Message here</p>
+
+            <div class="result-actions">
+                <button class="btn btn-secondary" onclick="restartQuiz()">Restart Quiz</button>
+                <button class="btn btn-primary" onclick="chooseAnotherField()">Choose Another Field</button>
+            </div>
+        </div>
+    </div>
+
+    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-analytics.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script defer src="firebase.js"></script>
+    <script defer src="script.js"></script>
+    
+</body>
+</html>
